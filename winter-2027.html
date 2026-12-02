@@ -280,12 +280,14 @@
   const chasers = players.filter(p => p.pos === 1 + leaders.length);
   const gap = leaders.length > 1 ? 0 : lead.total - (chasers[0] ? chasers[0].total : 0);
   let top = {v:-1};
-  rounds.forEach((r,i) => r.rows.forEach(([n,,v]) => { if (v > top.v) top = {v, i, who:[n]}; else if (v === top.v) top.who.push(n); }));
+  rounds.forEach((r,i) => r.rows.forEach(([n,,v]) => { if (v > top.v) top = {v, on:[]}; if (v === top.v) (top.on[i] = top.on[i] || []).push(n); }));
+  // a tie can span several Sundays, so each date carries its own players
+  const topOn = list(top.on.map((who,i) => `${esc(list(who))} on ${rounds[i].date}`).filter(Boolean));
   const reach = players.filter(p => p.n + left >= BEST).length;
   const t1 = leaders.length > 1
     ? `<b>${esc(list(leaders.map(p => p.name)))}</b> share the lead on <b>${lead.total}</b> points.`
     : `<b>${esc(lead.name)}</b> leads on <b>${lead.total}</b> points, ${gap} clear of ${esc(list(chasers.map(p => p.name)))}${chasers.length > 1 ? ' (joint second)' : ''}.`;
-  const t2 = `Best single round so far: <b>${top.v}</b> points by ${esc(list(top.who))} on ${rounds[top.i].date}.`;
+  const t2 = `Best single round so far: <b>${top.v}</b> points by ${topOn}.`;
   const t3 = final
     ? `The tournament is complete: ${players.length} players took part and rounds outside each player's best ${BEST} have been dropped.`
     : `${left} ${left === 1 ? 'Sunday' : 'Sundays'} to go; ${reach} of ${players.length} players can still reach ${BEST} counting scores. Decided ${W.dates[TOTAL-1]}.`;
@@ -294,7 +296,7 @@
   $('kpis').innerHTML =
     kpi("Leader's points", lead.total, esc(list(leaders.map(p => p.name)))) +
     kpi('Gap 1st to 2nd', gap, leaders.length > 1 ? 'Level at the top' : (gap === 1 ? 'point to ' : 'points to ') + esc(list(chasers.map(p => p.name)))) +
-    kpi('Best single round', top.v, esc(list(top.who)) + ', ' + rounds[top.i].date) +
+    kpi('Best single round', top.v, topOn) +
     kpi('Players', players.length, `${sum(rounds.map(r => r.rows.length))} cards in ${played} ${played === 1 ? 'round' : 'rounds'}`);
 
   /* ---------- Exhibit 1 ---------- */
