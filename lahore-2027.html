@@ -1,42 +1,224 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pakistan Golf Tour, Lahore, March 2027</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MPG Pakistan Golf Tour, March 2027: tee-offs and venues</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=f9aa6899">
 <link rel="icon" href="favicon-32.png?v=7d5e942c" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon-16.png?v=1fc5ad18" sizes="16x16" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20639bb8">
 <style>
-  .lh{display:flex;flex-direction:column;gap:24px;}
-  .kicker{font-family:'IBM Plex Mono',monospace;font-size:.68rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
-  .lh h1{margin:6px 0 8px;font-family:'Archivo',sans-serif;font-size:clamp(2rem,8vw,3.1rem);font-weight:800;letter-spacing:-.03em;line-height:1.02;}
-  .top{border-bottom:2px solid var(--ink);padding-bottom:18px;}
-  .note{background:#FFF4D6;border:1px solid #E8C770;border-left:5px solid #C9971C;border-radius:4px;padding:16px 18px;font-size:1.05rem;}
-  .note b{display:block;font-family:'Archivo',sans-serif;font-size:1.2rem;margin-bottom:4px;}
+  .mpgnav { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:13px; margin:0 0 14px; }
+  .mpgnav a { color:#1d5c37; font-weight:700; text-decoration:none; }
+  @media print { .mpgnav { display:none; } }
+</style>
+<style>
+  @page { size: A4; margin: 12mm 13mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #fff; color: #1a1a1a;
+    font-family: Verdana, "Segoe UI", Arial, sans-serif;
+    font-size: 15px; line-height: 1.45;
+  }
+  .page { max-width: 760px; margin: 0 auto; padding: 18px 16px 24px; }
+
+  /* Header */
+  .kicker { font-size: 12px; letter-spacing: .06em; font-weight: 700; color: #1d5c37; text-transform: uppercase; margin: 0; }
+  h1 { font-size: 28px; line-height: 1.15; margin: 4px 0 2px; color: #111; }
+  .sub { margin: 0 0 12px; color: #444; font-size: 14px; }
+  .rule { height: 4px; background: #1d5c37; border-radius: 2px; margin-bottom: 14px; }
+
+  /* Action title */
+  .lead { font-size: 17px; font-weight: 700; margin: 0 0 12px; color: #111; }
+
+  /* Status banner */
+  .status {
+    display: flex; gap: 10px; align-items: flex-start;
+    background: #fff4d6; border: 2px solid #c98a00; border-radius: 8px;
+    padding: 10px 12px; margin-bottom: 14px; font-size: 15px;
+  }
+  .status b { color: #6b4700; }
+  .dot { flex: 0 0 auto; width: 14px; height: 14px; margin-top: 4px; border-radius: 50%; background: #c98a00; }
+
+  /* At a glance */
+  .glance { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+  .tile { border: 1px solid #d5d5d5; border-radius: 8px; padding: 8px 10px; }
+  .tile .n { font-size: 24px; font-weight: 700; line-height: 1.1; }
+  .tile .l { font-size: 13px; color: #333; }
+  .t-lahore { border-left: 6px solid #1d5c37; }
+  .t-multan { border-left: 6px solid #a8471c; }
+  .t-total  { border-left: 6px solid #444; }
+
+  /* Day-by-day table */
+  table { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+  th {
+    text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .05em;
+    color: #444; border-bottom: 2px solid #1a1a1a; padding: 6px 8px;
+  }
+  td { padding: 9px 8px; border-bottom: 1px solid #e2e2e2; vertical-align: middle; }
+  td.day { font-weight: 700; white-space: nowrap; width: 92px; }
+  td.time { font-size: 20px; font-weight: 700; white-space: nowrap; width: 80px; }
+  td.state { width: 120px; }
+  .club { font-weight: 700; }
+  .town { display: block; font-size: 13px; color: #333; }
+  .chip {
+    display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px;
+    border-radius: 10px; margin-right: 6px; color: #fff; vertical-align: 1px;
+  }
+  .chip-l { background: #1d5c37; }
+  .chip-m { background: #a8471c; }
+  tr.lahore td:first-child { box-shadow: inset 6px 0 0 #1d5c37; padding-left: 14px; }
+  tr.multan td:first-child { box-shadow: inset 6px 0 0 #a8471c; padding-left: 14px; }
+  tr.multan { background: #fbf1ea; }
+  tr.rest td { color: #777; font-size: 13px; padding-top: 5px; padding-bottom: 5px; }
+  tr.rest td.day { color: #777; font-weight: 400; padding-left: 14px; }
+  .req {
+    display: inline-block; font-size: 12px; font-weight: 700; color: #6b4700;
+    background: #fff4d6; border: 1px solid #c98a00; border-radius: 10px; padding: 2px 8px;
+  }
+  .star { color: #6b4700; font-weight: 700; }
+
+  /* Notes */
+  h2 { font-size: 16px; margin: 16px 0 6px; color: #1d5c37; }
+  ul.notes { margin: 0; padding-left: 20px; }
+  ul.notes li { margin-bottom: 5px; }
+
+  .who { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
+  .who-box { border: 1px solid #d5d5d5; border-left: 6px solid #1d5c37; border-radius: 8px; padding: 8px 12px; }
+  .who-h { margin: 0 0 4px; font-weight: 700; font-size: 14px; }
+  ul.names { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 14px; }
+  .who-box + .who-box ul.names { columns: 1; }
+  ul.names li { padding: 2px 0; break-inside: avoid; }
+  @media (max-width: 560px) { .who { grid-template-columns: 1fr; } }
+  footer { margin-top: 18px; padding-top: 8px; border-top: 1px solid #d5d5d5; font-size: 12px; color: #444; }
+
+  /* Phone */
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    h1 { font-size: 24px; }
+    .glance { grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    .tile .n { font-size: 20px; }
+    thead { display: none; }
+    table, tbody, tr, td { display: block; width: 100%; }
+    tr { border-bottom: 1px solid #e2e2e2; padding: 8px 0 8px 14px; }
+    td { border: 0; padding: 2px 0; width: auto !important; }
+    tr.lahore, tr.multan { box-shadow: inset 6px 0 0 #1d5c37; }
+    tr.multan { box-shadow: inset 6px 0 0 #a8471c; }
+    tr.lahore td:first-child, tr.multan td:first-child { box-shadow: none; padding-left: 0; }
+    td.time, td.state { display: inline-block; margin-right: 8px; }
+    tr.rest td.day { padding-left: 0; }
+    tr.rest td { display: inline-block; margin-right: 10px; }
+  }
+
+  /* Print */
+  @media print {
+    .page { max-width: none; padding: 0; }
+    body { font-size: 13.5px; }
+    h1 { font-size: 26px; }
+    td { padding: 7px 8px; }
+    tr.rest td { padding-top: 3px; padding-bottom: 3px; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
 </style>
 </head>
 <body>
 <div class="page">
-  <nav class="sitenav">
-    <a href="index.html">Home</a>
-    <a href="winter-2027.html">Winter Tournament</a>
-    <a class="back" target="_top" href="https://sites.google.com/view/mpgolf">&larr; Mates Playing Golf</a>
-  </nav>
-  <main class="lh">
-    <header class="top">
-      <div class="kicker">Mates Playing Golf &middot; Tour</div>
-      <h1>Pakistan Golf Tour &middot; Lahore</h1>
-      <p>20 to 28 March 2027</p>
-    </header>
-    <div class="note">
-      <b>Test page</b>
-      The full tour programme (tee-off times and venues) will appear here once it is approved.
+
+  <nav class="mpgnav"><a href="index.html">Home</a><a href="winter-2027.html">Winter Tournament</a><a target="_top" href="https://sites.google.com/view/mpgolf">&larr; Mates Playing Golf</a></nav>
+<p class="kicker">Mates Play Golf (MPG) · Leeds Golf Centre</p>
+  <h1>Pakistan Golf Tour · March 2027</h1>
+  <p class="sub">Tee-offs and venues · Lahore and Multan · 20–28 March 2027</p>
+  <div class="rule"></div>
+
+  <p class="lead">Six rounds in six days: four at Defence Raya (Lahore), two at Rumanza (Multan).</p>
+
+  <div class="status">
+    <span class="dot" aria-hidden="true"></span>
+    <div><b>Requested, not confirmed.</b> All tee-off times are as requested with both clubs. Written confirmation to follow.</div>
+  </div>
+
+  <div class="glance">
+    <div class="tile t-total"><div class="n">6</div><div class="l">rounds in total</div></div>
+    <div class="tile t-lahore"><div class="n">4</div><div class="l">Defence Raya, Lahore</div></div>
+    <div class="tile t-multan"><div class="n">2</div><div class="l">Rumanza, Multan</div></div>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Day</th><th>Course / venue</th><th>First tee-off</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      <tr class="rest"><td class="day">Sat 20 Mar</td><td colspan="3">No golf</td></tr>
+      <tr class="rest"><td class="day">Sun 21 Mar</td><td colspan="3">No golf</td></tr>
+      <tr class="lahore">
+        <td class="day">Mon 22 Mar</td>
+        <td><span class="chip chip-l">Lahore</span><span class="club">Defence Raya Golf &amp; Country Club</span></td>
+        <td class="time">10:30</td><td class="state"><span class="req">Requested</span></td>
+      </tr>
+      <tr class="lahore">
+        <td class="day">Tue 23 Mar</td>
+        <td><span class="chip chip-l">Lahore</span><span class="club">Defence Raya Golf &amp; Country Club</span></td>
+        <td class="time">09:30</td><td class="state"><span class="req">Requested</span></td>
+      </tr>
+      <tr class="multan">
+        <td class="day">Wed 24 Mar</td>
+        <td><span class="chip chip-m">Multan</span><span class="club">Rumanza Golf &amp; Country Club</span></td>
+        <td class="time">10:30</td><td class="state"><span class="req">Requested</span></td>
+      </tr>
+      <tr class="multan">
+        <td class="day">Thu 25 Mar</td>
+        <td><span class="chip chip-m">Multan</span><span class="club">Rumanza Golf &amp; Country Club</span></td>
+        <td class="time">09:30</td><td class="state"><span class="req">Requested</span></td>
+      </tr>
+      <tr class="lahore">
+        <td class="day">Fri 26 Mar</td>
+        <td><span class="chip chip-l">Lahore</span><span class="club">Defence Raya Golf &amp; Country Club</span></td>
+        <td class="time">11:00</td><td class="state"><span class="req">Requested</span></td>
+      </tr>
+      <tr class="lahore">
+        <td class="day">Sat 27 Mar</td>
+        <td><span class="chip chip-l">Lahore</span><span class="club">Defence Raya Golf &amp; Country Club</span>
+          <span class="town"><span class="star">★</span> Presentation ceremony</span></td>
+        <td class="time">10:30</td><td class="state"><span class="req">Requested</span></td>
+      </tr>
+      <tr class="rest"><td class="day">Sun 28 Mar</td><td colspan="3">No golf</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Who's playing</h2>
+  <div class="who">
+    <div class="who-box">
+      <p class="who-h">Whole tour · Lahore and Multan</p>
+      <ul class="names">
+        <li>Afrid Iqbal</li><li>Basharat Ali</li><li>Guftar Hussain</li><li>Imran K</li>
+        <li>Matloob Khan</li><li>Naeem Akhtar</li><li>Raza Efendi</li><li>Sabar Riaz</li>
+        <li>Shazad Hussain</li><li>Shufqat Khan</li><li>Tariq Javaid</li><li>Waseem Goldenboy</li>
+      </ul>
     </div>
-  </main>
+    <div class="who-box">
+      <p class="who-h">Lahore only</p>
+      <ul class="names">
+        <li>Hanif Malik</li>
+        <li>Yaseen Mohammed <span class="town">Mon, Tue, Fri and Sat rounds</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Notes</h2>
+  <ul class="notes">
+    <li><b>Six rounds in total:</b> four at Defence Raya (Lahore) and two at Rumanza (Multan).</li>
+    <li><b>Consecutive tee times</b> have been requested for the whole group each day, starting at the times shown above.</li>
+    <li><b>All times are local</b> (Pakistan Standard Time, UTC+5).</li>
+    <li><b>Multan trip:</b> two nights at Rumanza by Pearl-Continental, Tue 23 to Thu 25 March.</li>
+    <li><b>Presentation ceremony</b> at Defence Raya on Saturday 27 March.</li>
+    <li><b>Tee-off times</b> are as requested with both clubs; written confirmation to follow.</li>
+  </ul>
+
+  <footer>
+    Mates Play Golf (MPG) at Leeds Golf Centre · Tour contact: Waseem Javeed, Captain<br>
+    Defence Raya Golf &amp; Country Club, Lahore · Rumanza Golf &amp; Country Club, DHA Multan
+  </footer>
 </div>
 </body>
 </html>
