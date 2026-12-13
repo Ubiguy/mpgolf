@@ -223,7 +223,7 @@
 </div>
 
 <script src="data.js?v=3feffbfc"></script>
-<script src="data-winter-2027.js?v=f8c275ea"></script>
+<script src="data-winter-2027.js?v=3c2e87bf"></script>
 <script>
 (function(){
   const W = WINTER_2027, BEST = W.countBest, TOTAL = W.dates.length;
@@ -330,7 +330,7 @@
      scores form +/- a normal swing, and
      the best-6 rule picks the champion. A seeded random number generator
      makes the result the same for the same data, on screen and in print. */
-  const ALIAS = {'Basharat2 Ali':'Basharat Ali','Imran K T':'Imran K'}, PRIOR_W = 2, SWING = 5, SIMS = 5000;
+  const ALIAS = {'Basharat2 Ali':'Basharat Ali','Imran K T':'Imran Abbas','Imran K':'Imran Abbas'}, PRIOR_W = 2, SWING = 5, SIMS = 5000;
   const allCards = rounds.flatMap(r => r.rows.map(z => z[2]));
   const fieldAvg = sum(allCards) / allCards.length;
   const rel = {};

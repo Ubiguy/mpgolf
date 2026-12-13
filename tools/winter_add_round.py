@@ -11,13 +11,13 @@ The round is placed in date order, so a late or skipped Sunday still lands under
 Guards: the date must be one of the winter Sundays listed in the file and not already entered; points 0-60;
 handicap 0-54; no player twice in a round; a name never seen before in the winter or in data.js
 is refused unless passed with --new (so a typo cannot split one player into two).
-Known GameBook spellings are mapped: "Imran K T" -> "Imran K", "Basharat2 Ali" -> "Basharat Ali".
+Known GameBook spellings are mapped: "Imran K T" and "Imran K" -> "Imran Abbas", "Basharat2 Ali" -> "Basharat Ali".
 """
 import argparse, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data-winter-2027.js')
-ALIASES = {'Imran K T': 'Imran K', 'Basharat2 Ali': 'Basharat Ali'}
+ALIASES = {'Imran K T': 'Imran Abbas', 'Imran K': 'Imran Abbas', 'Basharat2 Ali': 'Basharat Ali'}
 
 
 def known_names(src):
