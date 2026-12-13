@@ -85,8 +85,9 @@
   ul.notes { margin: 0; padding-left: 20px; }
   ul.notes li { margin-bottom: 5px; }
 
-  .who { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
+  .who { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .who-box { border: 1px solid #d5d5d5; border-left: 6px solid #1d5c37; border-radius: 8px; padding: 8px 12px; }
+  .who-all { grid-column: 1 / -1; }
   .who-h { margin: 0 0 4px; font-weight: 700; font-size: 14px; }
   ul.names { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 14px; }
   .who-box + .who-box ul.names { columns: 1; }
@@ -189,18 +190,25 @@
 
   <h2>Who's playing</h2>
   <div class="who">
-    <div class="who-box">
-      <p class="who-h">Whole tour · Lahore and Multan</p>
+    <div class="who-box who-all">
+      <p class="who-h">Whole tour · Lahore and Multan (14)</p>
       <ul class="names">
-        <li>Afrid Iqbal</li><li>Basharat Ali</li><li>Guftar Hussain</li><li>Imran K</li>
-        <li>Matloob Khan</li><li>Naeem Akhtar</li><li>Raza Efendi</li><li>Sabar Riaz</li>
-        <li>Shazad Hussain</li><li>Shufqat Khan</li><li>Tariq Javaid</li><li>Waseem Goldenboy</li>
+        <li>Afrid Iqbal</li><li>Basharat Ali</li><li>Guftar Hussain</li><li>Hanif Malik</li>
+        <li>Imran K</li><li>Mansoor Malik</li><li>Matloob Khan</li><li>Naeem Akhtar</li>
+        <li>Raza Efendi</li><li>Sabar Riaz</li><li>Shazad Hussain</li><li>Shufqat Khan</li>
+        <li>Tariq Javaid</li><li>Waseem Goldenboy</li>
       </ul>
     </div>
     <div class="who-box">
-      <p class="who-h">Lahore only</p>
+      <p class="who-h">Lahore · Multan to be confirmed (6)</p>
       <ul class="names">
-        <li>Hanif Malik</li>
+        <li>Harris Ahmed</li><li>Nadeem Ahmed</li><li>Naveen Ahmed</li>
+        <li>Noor Ahmed</li><li>Sameer Ahmed</li><li>Shaan Ahmed</li>
+      </ul>
+    </div>
+    <div class="who-box">
+      <p class="who-h">Lahore only (1)</p>
+      <ul class="names">
         <li>Yaseen Mohammed <span class="town">Mon, Tue, Fri and Sat rounds</span></li>
       </ul>
     </div>
