@@ -49,7 +49,7 @@ const WINTER_2027 = {
     ]},
     { date: '06/12/2026', course: 'Wike Ridge', rows: [
       ['Guftar Hussain', 4, 34],
-      ['Amraiz', 7, 33],
+      ['Afrid Iqbal', 7, 33],
       ['Rehan Ahmed', 19, 31],
       ['Sid Amin', 12, 31],
       ['Jabar Mughal', 12, 30],
@@ -69,7 +69,7 @@ const WINTER_2027 = {
       ['Yaseen Mohammed', 9, 30],
       ['Naveen Ahmed', 15, 29],
       ['Sabar Riaz', 20, 29],
-      ['Amraiz', 7, 28],
+      ['Afrid Iqbal', 7, 28],
       ['Guftar Hussain', 4, 23],
       ['Shazad Hussain', 16, 22],
       ['Waseem Goldenboy', 12, 22],
