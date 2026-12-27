@@ -3,6 +3,8 @@
     python tools/winter_add_round.py 29/11/2026 "Sid Amin 12 34" "Imran K T 10 31" ...
     python tools/winter_add_round.py 29/11/2026 --file round.txt      (one "Name Hcp Points" per line)
     add --dry-run to see the block without writing; --new "Name" to allow a first-time player.
+    level on points? add --countback "Name L9 L6 L3" for each level player (Stableford points on the
+    last 9, last 6 and last 3 holes), so the round has one winner and level scores are in order.
 
 Each player is "Name Handicap Points", as Golf GameBook shows them (Stableford NET points).
 The page recalculates itself from the file: nothing else needs editing.
@@ -41,7 +43,26 @@ def parse(line):
     return name, int(m.group(2)), int(m.group(3))
 
 
-def build(src, date, lines, new=()):
+def parse_countback(items, rows):
+    """{name: (last 9, last 6, last 3)} for players of this round; anything that cannot be right is refused."""
+    points, out = {r[0]: r[2] for r in rows}, {}
+    for it in items:
+        m = re.match(r'^\s*(.+?)\s+(\d{1,2})\s+(\d{1,2})\s+(\d{1,2})\s*$', it)
+        if not m:
+            sys.exit('Cannot read countback "%s": expected "Name L9 L6 L3"' % it.strip())
+        name = ALIASES.get(m.group(1).strip(), m.group(1).strip())
+        l9, l6, l3 = (int(m.group(i)) for i in (2, 3, 4))
+        if name not in points:
+            sys.exit('Countback for "%s", who is not in this round.' % name)
+        if name in out:
+            sys.exit('Countback for %s given twice.' % name)
+        if not points[name] >= l9 >= l6 >= l3:
+            sys.exit('%s: countback %d %d %d cannot be right for %d points' % (name, l9, l6, l3, points[name]))
+        out[name] = (l9, l6, l3)
+    return out
+
+
+def build(src, date, lines, new=(), countback=()):
     dates = re.search(r'dates:\s*\[([^\]]*)\]', src).group(1)
     if "'%s'" % date not in dates:
         sys.exit('%s is not one of the winter Sundays: %s' % (date, dates))
@@ -62,7 +83,8 @@ def build(src, date, lines, new=()):
         rows.append((name, hcp, pts))
     if not rows:
         sys.exit('No players given.')
-    rows.sort(key=lambda r: (-r[2], r[0]))
+    cb = parse_countback(countback, rows)
+    rows.sort(key=lambda r: (-r[2], tuple(-x for x in cb.get(r[0], (0, 0, 0))), r[0]))
     block = "    { date: '%s', course: 'Wike Ridge', rows: [\n%s\n    ]},\n" % (
         date, '\n'.join("      ['%s', %d, %d]," % r for r in rows))
     # Keep the file in date order: go in front of the first round dated later.
@@ -72,7 +94,15 @@ def build(src, date, lines, new=()):
         if key(mm.group(1)) > key(date):
             at = mm.start() + 1
             break
-    return src[:at] + block + src[at:], block
+    src = src[:at] + block + src[at:]
+    if cb:
+        if src.count('  countback: {\n') != 1:
+            sys.exit('Cannot find the countback list in the file.')
+        entry = "    '%s': {\n%s\n    },\n" % (
+            date, '\n'.join("      '%s': [%d, %d, %d]," % ((n,) + cb[n]) for n, _, _ in rows if n in cb))
+        src = src.replace('  countback: {\n', '  countback: {\n' + entry)
+        block += entry
+    return src, block
 
 
 def main():
@@ -81,13 +111,14 @@ def main():
     ap.add_argument('players', nargs='*')
     ap.add_argument('--file')
     ap.add_argument('--new', action='append', default=[])
+    ap.add_argument('--countback', action='append', default=[])
     ap.add_argument('--dry-run', action='store_true')
     a = ap.parse_args()
     lines = list(a.players)
     if a.file:
         lines += open(a.file, encoding='utf-8').read().splitlines()
     src = open(DATA, encoding='utf-8').read()
-    out, block = build(src, a.date, lines, set(a.new))
+    out, block = build(src, a.date, lines, set(a.new), a.countback)
     print(block)
     if a.dry_run:
         print('(dry run: nothing written)')
