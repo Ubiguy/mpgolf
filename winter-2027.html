@@ -106,6 +106,7 @@
   .chart .wl{fill:var(--ink);font-weight:600;}
   table.wn td,table.wn th{padding:6px 4px;}
   table.wn td.nm{white-space:normal;}
+  .onc{color:var(--muted);font-weight:400;font-size:.8rem;white-space:nowrap;}
 
   .method{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--b5);
     border-radius:4px;padding:14px 16px;font-size:.94rem;line-height:1.5;display:flex;flex-direction:column;gap:10px;}
@@ -179,7 +180,7 @@
       <p class="so" id="e1so"></p>
       <div class="mx-wrap"><table class="mx" id="matrix"></table></div>
       <div class="legend" id="legend"></div>
-      <p class="src">Source: Golf GameBook scorecards, Stableford net points off handicap.</p>
+      <p class="src">Source: rounds 1 to 5, Golf GameBook; rounds 6 and 7, Golf in Hand app. Stableford net points off handicap.</p>
     </section>
 
     <section class="ex brk" aria-labelledby="e2">
@@ -209,8 +210,8 @@
         <p><b>The champion rule, in the organiser's words:</b></p>
         <blockquote>&ldquo;Person with highest cumulative stableford points over six or less games wins at end of comp. Add this so best 6 max stableford scores determine champ.&rdquo;</blockquote>
         <p id="mRule"></p>
-        <p><b>Points.</b> Stableford points as recorded in Golf GameBook: net, off each player's handicap on the day. Higher is better throughout this report.</p>
-        <p><b>Ties.</b> Players level on total share the place, shown with a T (T2, T2, then 4).</p>
+        <p><b>Points.</b> Stableford points as recorded in Golf GameBook (rounds 1 to 5) and the Golf in Hand app (rounds 6 and 7): net, off each player's handicap on the day. Higher is better throughout this report.</p>
+        <p><b>Ties.</b> Players level on total share the place, shown with a T (T2, T2, then 4). Level scores in a single round are settled on countback: the last 9 holes, then the last 6, then the last 3.</p>
         <p id="mWhere"></p>
       </div>
     </section>
@@ -223,7 +224,7 @@
 </div>
 
 <script src="data.js?v=3feffbfc"></script>
-<script src="data-winter-2027.js?v=60ad273d"></script>
+<script src="data-winter-2027.js?v=cbde0425"></script>
 <script>
 (function(){
   const W = WINTER_2027, BEST = W.countBest, TOTAL = W.dates.length;
@@ -239,6 +240,17 @@
   const dm = d => d.slice(0,5);                       // DD/MM from DD/MM/YYYY
   const sum = a => a.reduce((s,x) => s + x, 0);
   const list = a => a.length < 2 ? a.join('') : a.slice(0,-1).join(', ') + ' and ' + a[a.length-1];
+
+  // Who won a round. Level on points: the recorded countback (last 9, last 6, last 3) decides;
+  // with no countback recorded for all of them, or level on that too, they share it.
+  const roundWinner = r => {
+    const hi = Math.max(...r.rows.map(z => z[2])), level = r.rows.filter(z => z[2] === hi).map(z => z[0]);
+    const cb = (W.countback || {})[r.date] || {};
+    if (level.length < 2 || !level.every(n => cb[n])) return {names: level, points: hi, onCountback: false};
+    const cmp = (a,b) => cb[b][0] - cb[a][0] || cb[b][1] - cb[a][1] || cb[b][2] - cb[a][2];
+    const ord = level.slice().sort(cmp), names = ord.filter(n => cmp(ord[0], n) === 0);
+    return {names, points: hi, onCountback: names.length === 1};
+  };
 
   /* ---------- players ---------- */
   const P = {};
@@ -405,14 +417,14 @@
     const d = W.dates[i], y = T + RH * row + RH/2;
     s += `<text x="4" y="${y+4}" font-size="12">R${i+1} ${dm(d)}</text>`;
     if (!r) { s += `<text x="${L+4}" y="${y+4}" font-size="12" font-style="italic">${gapTxt(i)}</text>`; return; }
-    const win = Math.max(...r.rows.map(z => z[2])), seen = {};
+    const w = roundWinner(r), win = w.points, seen = {};
     r.rows.slice().sort((a,b) => a[2] - b[2]).forEach(([n,,v]) => {
       const k = seen[v] = (seen[v] || 0) + 1, dy = (k % 2 ? 1 : -1) * Math.floor(k/2) * 8;
-      s += `<circle cx="${x(v)}" cy="${y+dy}" r="6" fill="${v === win ? 'var(--b5)' : 'var(--b3)'}" stroke="var(--surface)" stroke-width="1.2"><title>${esc(n)} ${v}</title></circle>`;
+      s += `<circle cx="${x(v)}" cy="${y+dy}" r="6" fill="${w.names.includes(n) ? 'var(--b5)' : 'var(--b3)'}" stroke="var(--surface)" stroke-width="1.2"><title>${esc(n)} ${v}</title></circle>`;
     });
     const av = sum(r.rows.map(z => z[2])) / r.rows.length;
     s += `<line x1="${x(av)}" x2="${x(av)}" y1="${y-12}" y2="${y+12}" stroke="var(--ink)" stroke-width="2"/>`;
-    const wn = r.rows.filter(z => z[2] === win).map(z => z[0].split(' ')[0]);
+    const wn = w.names.map(n => n.split(' ')[0]);
     s += `<text class="wl" x="${x(win) > Wd-110 ? x(win)-9 : x(win)+9}" y="${y-8}" font-size="12" text-anchor="${x(win) > Wd-110 ? 'end' : 'start'}">${esc(wn.join(', '))} ${win}</text>`;
   });
   $('chart').innerHTML = s + `</svg><div class="legend" style="padding:4px 6px 2px"><span><i style="background:var(--b5);border-radius:50%"></i>round winner</span><span><i style="background:var(--b3);border-radius:50%"></i>other players</span><span><i style="background:var(--ink);width:3px"></i>field average</span></div>`;
@@ -422,10 +434,10 @@
     W.dates.map((d,i) => {
       const r = slot[i];
       if (!r) return `<tr><td class="rk">R${i+1}</td><td style="text-align:left">${d}</td><td class="nm pending" colspan="4">${gapTxt(i)}</td></tr>`;
-      const pts = r.rows.map(z => z[2]), win = Math.max(...pts);
+      const pts = r.rows.map(z => z[2]), w = roundWinner(r);
       return `<tr><td class="rk">R${i+1}</td><td style="text-align:left">${d}</td>` +
-        `<td class="nm">${esc(list(r.rows.filter(z => z[2] === win).map(z => z[0])))}</td>` +
-        `<td class="key">${win}</td><td>${pts.length}</td><td>${(sum(pts)/pts.length).toFixed(1)}</td></tr>`;
+        `<td class="nm">${esc(list(w.names))}${w.onCountback ? ' <span class="onc">on countback</span>' : ''}</td>` +
+        `<td class="key">${w.points}</td><td>${pts.length}</td><td>${(sum(pts)/pts.length).toFixed(1)}</td></tr>`;
     }).join('') + `</tbody>`;
 
   /* ---------- Exhibit 4 ---------- */
