@@ -1,8 +1,8 @@
 /* ============================================================
    MPG Winter Tournament 2027 season - ALL figures for winter-2027.html.
    Twelve Sundays, 15/11/2026 to 31/01/2027, Wike Ridge (January added 22/11/2026 at the owner's request).
-   Points are Stableford NET (off handicap), as recorded in Golf GameBook (rounds 1 to 6)
-   and the Golf in Hand app (round 7). When a round is added, update the "Points" line on the page too.
+   Points are Stableford NET (off handicap), as recorded in Golf GameBook (rounds 1 to 5)
+   and the Golf in Hand app (rounds 6 and 7). When a round is added, update the "Source" and "Points" lines on the page too.
    Champion: highest total of a player's best 6 rounds (all of them if 6 or fewer).
 
    To add a round:  python tools/winter_add_round.py  (see its top comment)
